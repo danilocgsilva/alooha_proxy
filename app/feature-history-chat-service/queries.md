@@ -122,3 +122,18 @@ I am developing and endpoint to expose data to a frontend application, them I wa
 * I want to organize enties by date, but the priority is the "chatId" type. Each content musst be ordered by date, howerver if some of them share the same chatId value, it must be ordered by date but must stay wthing the same group, represented by the chatId.
 You might use the "content_id" content type that might represents the same content, so you have a way to know exactly from with content each "long_text_meta_value" entry.
 Can you create such query for me? Is there some part of my explanation that I was not well clear? Do you have some doubt or need more information to create this query for me?
+Some clarifications:
+* Date order might be the `begin` meta data.
+* Don't worry with `parent_id` column. It is not beign used right now.
+* If you want to know what is the content table, here is its structure:
+```
+                            Table "public.contents"
+ Column |  Type   | Collation | Nullable |               Default
+--------+---------+-----------+----------+--------------------------------------
+ id     | integer |           | not null | nextval('contents_id_seq'::regclass)
+Indexes:
+    "contents_pkey" PRIMARY KEY, btree (id)
+Referenced by:
+    TABLE "question_options" CONSTRAINT "FK_62bc5069dbd9a3a42070650d914" FOREIGN KEY (content_id) REFERENCES contents(id) ON DELETE CASCADE
+    TABLE "meta_names" CONSTRAINT "FK_ac42caf08fb8345c9a5adf7bb04" FOREIGN KEY (content_id) REFERENCES contents(id)
+```
