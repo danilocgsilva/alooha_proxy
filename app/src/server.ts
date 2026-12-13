@@ -73,8 +73,10 @@ app.all(/.*/, async (req: express.Request, res: express.Response) => {
   }
 
   if (requestIntentString === "chat_history") {
+    const limit = Math.max(1, parseInt(String(req.query.limit ?? '10'), 10) || 10);
+    const offset = Math.max(0, parseInt(String(req.query.offset ?? '0'), 10) || 0);
     const chatHistoryService = new ChatHistoryService(AppDataSource);
-    const chatHistory = await chatHistoryService.getChatHistory(40);
+    const chatHistory = await chatHistoryService.getChatHistory(limit, offset);
     return res.status(200).json({message: chatHistory});
   }
 
